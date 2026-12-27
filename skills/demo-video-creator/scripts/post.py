@@ -8,7 +8,7 @@ usage (from the project dir videos/<name>/):
 post.json (see assets/templates/post.example.json):
   raw, out             input render (any fps; frames are re-stamped at 30fps = the speed-up) and the final mp4
   frames               output length in 30fps frames
-  vo                   {take, offset s, lufs}
+  vo                   {take, offset s, lufs}   take null = film without a voice (music is not ducked)
   music                {src, segments [[out_start, out_end, src_offset]], duck_db, gain_db, fade_out}
                        src_offset = (src time - out time) for that span; cut points should sit on bar lines
   fx                   {big [s], med [s], flash {"s": alpha}, zoom_big .085, zoom_med .035, shake_big 16, shake_med 6}
@@ -86,12 +86,14 @@ fo = int(MU.get("fade_out", 0.5) * SR)
 if fo: mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
 
 # ---------------- VO: ONE continuous take, unspliced ----------------
-VO = C["vo"]; VO_OFF = VO.get("offset", 0.25)
-take = load(VO["take"])
-vo = np.zeros((N, 2), np.float32); st = int(VO_OFF * SR); n = max(0, min(len(take), N - st)); vo[st:st + n] = take[:n]
-if len(take) > N - st: print(f"WARNING: VO take is {len(take)/SR:.2f}s but only {(N-st)/SR:.2f}s fit — grow the film, never trim the take")
-save(vo, "renders/vo_raw.wav"); loudnorm("renders/vo_raw.wav", "renders/vo.wav", VO.get("lufs", -16), -2, "highpass=f=80")
-vo = fit(load("renders/vo.wav"), N)
+VO = C.get("vo") or {}; VO_OFF = VO.get("offset", 0.25)
+vo = np.zeros((N, 2), np.float32)
+if VO.get("take"):
+    take = load(VO["take"])
+    st = int(VO_OFF * SR); n = max(0, min(len(take), N - st)); vo[st:st + n] = take[:n]
+    if len(take) > N - st: print(f"WARNING: VO take is {len(take)/SR:.2f}s but only {(N-st)/SR:.2f}s fit — grow the film, never trim the take")
+    save(vo, "renders/vo_raw.wav"); loudnorm("renders/vo_raw.wav", "renders/vo.wav", VO.get("lufs", -16), -2, "highpass=f=80")
+    vo = fit(load("renders/vo.wav"), N)
 # duck envelope that follows the VO (≈50ms attack, 0.6s release so it never pumps between words)
 env = np.sqrt(np.convolve(vo[:, 0] ** 2, np.ones(int(0.03 * SR)) / int(0.03 * SR), "same"))
 act = (env > 10 ** (-42 / 20)).astype(np.float32)
@@ -127,7 +129,8 @@ D = SX_.get("dir", "audio/sfx")
 if E:
     ins, fc = [], []
     for k, (t, kind, v, trim) in enumerate(E):
-        f, off, g_ = KINDS[kind]; s_ = max(0.0, t - off)
+        # film-specific kinds from kit.json are onset-trimmed
+        f, off, g_ = KINDS.get(kind, [kind, 0.0, 0]); s_ = max(0.0, t - off)
         p = os.path.join(D, f + ".mp3")
         if not os.path.exists(p): sys.exit(f"missing SFX {p} — run sfx_gen.py first")
         ins += ["-i", p]

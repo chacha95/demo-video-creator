@@ -2,7 +2,6 @@
 
 AI products whose value is **the outputs**: model comparison and eval platforms (Evals), image/video/3D/game generators,
 prompt or agent playgrounds. This is the case the skill was built on; every rule here was approved on an Evals film.
-For Evals itself, `references/looks/evals.md` overrides anything below.
 
 - Length: 45–65s (`qa_check.py … 45 65`). Teaser cut: see `teaser.md`.
 - Theme: `evals` for Evals, `editorial-cream` or a fresh system for others.
@@ -41,7 +40,7 @@ For Evals itself, `references/looks/evals.md` overrides anything below.
 - Skeleton: "Every week there's a new model. … Same prompt. Completely different. … So which one should you use? … On <product>, …"
 
 ## Truth & rights
-- Model names only as they appear in your captures; brand pills in each company's real colour (`looks/evals.md` §1).
+- Model names only as they appear in your captures; brand pills in each company's real colour.
 - Outputs belong to their makers; community outputs only from public previews.
 
 ## Pitfalls

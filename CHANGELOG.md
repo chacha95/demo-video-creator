@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0 — 2026-12-27
+
+What the Muse fan film taught us.
+
+### Added
+- **`viral-intro` case** (`references/cases/viral-intro.md`): 25–35s music-led film without a voiceover. Covers the hook,
+  the two twists, choosing music, beat-locked footage, naming SFX after the action, and posting.
+- `recut_beats.py` re-times a clip so its own cuts land on the beat. `music_check.py` shows tempo, beat drift and level per
+  second.
+- `post.py` mixes films without a voice (`"vo": {"take": null}`) and accepts film-specific sounds. `sfx_gen.py` generates
+  them from `audio/sfx/kit.json`, trimmed to the onset.
+- Hook, story and music rules for every case: test frame 0 at phone size, look for a stronger opening inside your own cut,
+  tell each event once, offer three genres when a song is rejected.
+- Demo: `media/demo_muse.mp4`.
+
+### Removed
+- The Evals EN/KO demos, `looks/evals.md` and the filled Evals brief (project-specific).
+
 ## 2.0.0 — 2026-10-21
 
 From one Evals-shaped film to nine kinds of demo video.

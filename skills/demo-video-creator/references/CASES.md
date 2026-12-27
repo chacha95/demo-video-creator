@@ -16,6 +16,7 @@ first 3 seconds show, which real things you capture, the order of the story, the
 | [`feature-launch`](cases/feature-launch.md) | shipped ONE new thing (changelog, release) | that one feature, three ways | 20–40s | product's theme | the feature already doing its job |
 | [`teaser`](cases/teaser.md) | isn't out yet, or needs a social cutdown | 3–5 strongest real shots | 12–20s | product's theme | the single strongest moving shot |
 | [`before-after`](cases/before-after.md) | saves time/effort on a task people already do | the same task done two ways, side by side | 30–50s | `clean-violet` | split: manual vs product, real timers |
+| [`viral-intro`](cases/viral-intro.md) | is one people already talk about and the film is for X / Threads (fan film, sound-off intro) | one object from the official demo, then a twist | 25–35s | product's theme | the most rewatchable moment of the film |
 
 Deciding between two: pick by what moves. Outputs → `ai-output-battle`. A UI flow → `saas-workflow`. Commands → `devtool-cli`.
 A one-feature request for any product type → `feature-launch` (reuse that product's case for captures). Pass the qa_check
@@ -24,9 +25,9 @@ range for the case: `python3 qa_check.py renders/<name>.mp4 <min> <max>`.
 ## What stays the same in every case
 - Frame 0 is already the payoff. No logo intro, no title card, no "Introducing…" ("뭐 어쩌라는건지 모르겠어").
 - One real task/input followed end to end. Real captures, real numbers, real names only.
-- One continuous VO take, words on screen 0.05–0.20s before they are spoken.
+- One continuous VO take (`viral-intro` and `teaser` may have none), words on screen 0.05–0.20s before they are spoken.
 - One background tone for the whole film. Real UI as rounded cards. One accent, on the punch word.
-- 4–6 big hits with impact FX and layered SFX; SFX elsewhere only on real UI actions.
+- 4–6 big hits with impact FX and layered SFX (`viral-intro`: no FX, one named sound per action); SFX elsewhere only on real UI actions.
 - End card: real mark + wordmark + URL, slow push to the last frame.
 
 ## VO word budget by length (EN ≈2.7 words/s · KO ≈6.5–7 syllables/s at speed 1.12)

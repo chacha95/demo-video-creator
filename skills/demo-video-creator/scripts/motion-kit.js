@@ -1,7 +1,6 @@
-/* motion-kit.js (formerly evals-motion.js) — reusable motion devices from demo_en2.mp4 (= evals-hype/renders/evals-ref2-refined-en.mp4).
+/* motion-kit.js (formerly evals-motion.js) — reusable motion devices from demo_en2.mp4.
  *
- * Source of every curve: videos/evals-hype/ref2/build-A|B|C/index.html (per-frame tables measured from the
- * Motionfly reference) + videos/evals-hype/vo/{build_warp.py,warp.json,final_refined.py} (time-warp + post punch).
+ * Every curve is a per-frame table measured from a finished film, plus a time-warp and a post punch.
  * See ../references/MOTION_SPEC.md for the numbers and the source line for each device.
  *
  * Contract
@@ -17,7 +16,7 @@
   const EM = {};
   EM.FPS = 30;
 
-  /* ---------------- evals.ag tokens (live site probe 2026-10-08: v4kit/site/probe2.json) ---------------- */
+  /* ---------------- evals.ag tokens (live site probe 2026-10-08) ---------------- */
   EM.C = {
     paper: "#F7F4ED",     // page canvas (body bg on evals.ag)
     surface: "#FCFAF5",   // cards / composer

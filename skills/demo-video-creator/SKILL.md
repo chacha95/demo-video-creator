@@ -1,6 +1,6 @@
 ---
 name: demo-video-creator
-description: Make a landscape 16:9 (1920×1080) product demo / launch film for any web app, AI tool, SaaS, dev tool/CLI, mobile app, browser extension or marketplace, with the user's approved motion feel ("감도") — real product UI captures + real output footage, one continuous voiceover (ElevenLabs eleven_v4, EN Will / KO Choi), beat-locked HyperFrames build, fps re-render speed-up, impact FX + layered SFX, one finished mp4 at −14 LUFS. Nine case playbooks (AI output battle, SaaS workflow, dev tool/CLI, mobile app, browser extension, marketplace/catalog, feature launch, teaser, before/after) set the hook, story, captures and length (12s–100s). Use this whenever the user asks for a 데모 영상 / 데모 비디오 / 런치 영상 / 런치 필름 / 제품 소개 영상 / 프로모 영상 / 기능 소개 영상 / 신기능 영상 / 업데이트 영상 / 티저 / 앱 소개 영상 / CLI 데모 / 익스텐션 데모 / "이 감도로 영상" / "가로 데모" / "1분짜리 제품 영상" / keynote-, Linear- or Apple-style launch video / demo video / launch film / product promo / feature announcement / changelog video / teaser — for Evals (evals.ag), Skillshop (skills.ag) or any other product, in English or Korean — even if they only paste a product URL and say "영상 하나 뽑아줘". Also use it when they hand a reference video and say "이 느낌으로 우리 제품 영상". Not for vertical 9:16 Shorts/Reels (use the reels/shorts skills).
+description: "Make a landscape 16:9 (1920×1080) product demo, launch or viral intro film for any web app, AI tool, SaaS, CLI, mobile app, browser extension or marketplace: real UI captures and output footage, one-take voiceover (ElevenLabs, English or Korean) or a sound-off music-led cut, beat-locked HyperFrames build, SFX, one mastered mp4. Ten case playbooks set the hook, story, captures and length (12–100s). Use whenever the user asks for a 데모 영상 / 런치 영상 / 제품 소개 영상 / 프로모 영상 / 기능 소개·신기능·업데이트 영상 / 티저 / 앱 소개 영상 / CLI 데모 / 바이럴 영상 / 인트로 영상 / 팬 영상 / \"가로 데모\" / \"이 감도로 영상\" / demo video / launch film / product promo / feature announcement / changelog video / teaser / viral intro / fan film, for any product, even if they only paste a product URL and say \"영상 하나 뽑아줘\", or hand over a reference video or X post and say \"이 느낌으로\", \"이거처럼 만들어줘\". Not for vertical 9:16 Shorts/Reels."
 ---
 
 # Demo Video Creator
@@ -11,10 +11,7 @@ Why this skill exists: the user iterated a long way to reach this feel, and almo
 
 Work autonomously. The user wants to paste one request and get one video back. They got frustrated when a session stopped to ask for inputs ("인풋 요구해서 안되는데"). Make reasonable decisions, log them in `DECISIONS.md`, and keep going until the mp4 exists.
 
-**Approved references.** If these exist on this machine, watch them before building; on a fresh install use the published samples (https://github.com/chacha95/demo-video-creator/tree/main/media, `demo_en.mp4` / `demo_ko.mp4`) and `references/examples/`.
-- `videos/evals-hype/renders/evals-ref2-short-fast2-impact.mp4`: the motion feel ("모션이 좋단다").
-- `videos/evals-demo2/`: hook, continuous VO, VO-led edit and finish pass (`SCRIPT.md`, `DESIGN.md`, `qa/finish.md` show "done").
-- `videos/evals-higgs-refs/deliverables/v4_모션리메이크/02_NanoBanana티저_KO_5차.mp4` / `…_EN_2차.mp4`: the approved Evals house look (2026-10-09).
+**Approved reference.** Watch the published sample before building: https://github.com/chacha95/demo-video-creator/tree/main/media (`demo_muse.mp4`), then `references/examples/`.
 
 ## 0. Onboarding: keys and tools (check once, before step 1)
 This is the one moment you may stop and ask. Run the check once, report every gap in one message, then run autonomously. Never ask mid-pipeline.
@@ -49,8 +46,9 @@ Read `references/CASES.md`, pick ONE case from the product and the request, then
 | `feature-launch` | one new feature / changelog entry | 20–40s |
 | `teaser` | pre-launch / social teaser, music-led | 12–20s |
 | `before-after` | automation, dictation, "manual vs product" | 30–50s |
+| `viral-intro` | a product people already talk about, made to be shared; sound-off or fan film | 25–35s |
 
-If the request fits two, pick by **what moves on screen**: outputs → `ai-output-battle`; a UI flow → `saas-workflow`; commands → `devtool-cli`. If the user only pastes a URL, open it, decide, and say which case you picked in one line before building.
+If the request fits two, pick by **what moves on screen**: outputs → `ai-output-battle`; a UI flow → `saas-workflow`; commands → `devtool-cli`. "이거처럼 바이럴 영상" with an X link → `viral-intro`. If the user only pastes a URL, open it, decide, and say which case you picked in one line before building.
 
 ## Pipeline
 
@@ -87,9 +85,12 @@ Why: the feel lives in numbers (easing per frame, beats per shot). When agents w
 - **Hook that explains itself in 3 seconds. Show the result, don't describe it.** Frame 0 is already the most telling real thing the product produces (each case file has the exact recipe). For Evals that is the most contrasting pair of real outputs of the same prompt in a 50/50 split with model pills and a "vs", under the question the product answers ("Which model wins this week?"), then all N outputs at once under a literal line ("Same prompt. Completely different.").
   - Why: one output opening alone, with the comparison arriving later, got "비교 영상이 후킹이 안됨 결과 후킹이". A metaphorical or look-here line ("Check the sky.") was rejected; say the fact.
   - Why: an abstract opener (a rally of model names and a skills counter) got "뭐 어쩌라는건지 모르겠어". A viewer has to see the problem, not read about it.
+- **Test the hook at phone size.** Shrink frame 0 to 360px wide. One subject and one readable line, or it fails. A phone mockup beside a sentence got "3초 후킹이 너무 약하다"; the same object cut out and filling the frame passed.
+- **Then look for a stronger opening inside your own cut.** List the three moments you would rewatch and try each at 0s. The user has picked a moment at 4s over the planned hook.
+- **Tell each event once.** For every shot after the hook, write what is new in it. A second half that re-explained the hook's purchase got "15초쯤부터 지루한데"; a reversal (the opposite choice, or how the film was made) fixed it. Recipes: `references/cases/viral-intro.md`.
 - **One real task, followed end to end.** The case file gives the beat order (e.g. input → configure → run → result → proof → scale → end card with the URL).
 - **Show things that move, not websites.** Outputs, real interactions, typing, scrolling, data updating. Static landing-page screenshots read as boring ("웹사이트 보여주지 말고 영상이나 게임"). If the product only makes web pages, show them in motion.
-- **Copy.** On-screen lines are 2–5 words. The VO runs ≈2.7 words/sec (EN) or ≈6.5–7 syllables/sec (KO) for the whole film so the voice never goes quiet (`teaser` is the exception: it may be music-led).
+- **Copy.** On-screen lines are 2–5 words. The VO runs ≈2.7 words/sec (EN) or ≈6.5–7 syllables/sec (KO) for the whole film so the voice never goes quiet (`teaser` and `viral-intro` are the exceptions: they may be music-led).
 - **Truth.** Only show features, names and numbers that appear in your own captures. No real-person likeness. No real customer data (use the product's demo workspace or seed data you made). A demo that shows something the product can't do is worse than no demo.
 
 ## 4. Design
@@ -102,7 +103,7 @@ Write `DESIGN.md` once (template is scaffolded) and make every shot follow it:
 - **one background tone for the whole film.** No dark sections in the middle ("중간에 검정색 배경 화면 없애주고 일정한 톤으로 전개해"). A film may be dark throughout (`devtool-cli`), never light↔dark switching.
 - the product's real logo SVG in `build/theme.js` → `mark` (the scaffold leaves a placeholder ring)
 
-`references/examples/` has complete systems ("Signal", "editorial"). For a new film, design a new system rather than reusing one, because the user explicitly asked for "시나리오랑 디자인만 다르게". **Evals films: read `references/looks/evals.md` first**; it is the approved house style and wins over older notes.
+`references/examples/` has complete systems ("Signal", "editorial"). For a new film, design a new system rather than reusing one, because the user explicitly asked for "시나리오랑 디자인만 다르게".
 
 ## 5. Assets (real, fresh, sharp)
 - **UI stills:** `node $SK/scripts/capture_ui.mjs capture/ui.json` (4× DPR, element crops, scrollbars/banners hidden, logged-in via `storage`). No element is ever shown larger than its source pixels (2× captures looked soft). Crops contain only whole elements; if a crop needs context, rebuild the card background from the UI's own fill colour instead of leaving neighbouring rows in.
@@ -127,8 +128,11 @@ Write `DESIGN.md` once (template is scaffolded) and make every shot follow it:
 
 ## 7. Music and SFX
 - **Music:** a modern, premium bed. Stock EDM risers and corporate vibes read as "촌스러". `python3 $SK/scripts/music_gen.py 3 <seconds> "<case prompt>"` → `assets/music/m1..3.mp3`; pick the cleanest (low mid-range clutter).
+- **When the user rejects a song, don't guess again.** You can't hear taste. Generate three different genres, lay each on the same picture, and let the user pick a letter.
+- **Check:** `music_check.py <bpm> assets/music/m*.mp3` shows tempo, beat drift and level per second. Prefer one song in one piece over spliced sections.
 - **Fit:** `beats.py assets/music/m*.mp3` (BPM, first beat) → `bars.py` (bar starts + energy) → choose `music.segments` in `post.json` so breaks and drops land on story beats (jump only on bar lines; preview with `music_fit.py`).
-- **SFX kit:** `python3 $SK/scripts/sfx_gen.py` → `audio/sfx/{boom,hit,glitch,revswell,whip,zoom,tick,click,keys}.mp3`.
+- **SFX kit:** `python3 $SK/scripts/sfx_gen.py` → `audio/sfx/{boom,hit,glitch,revswell,whip,zoom,tick,click,keys}.mp3`. Film-specific sounds (wheels, cash register, rewind) go in `audio/sfx/kit.json`; they come back trimmed, so an event at `t` hits exactly at `t`.
+- **Footage on the beat:** `recut_beats.py in.mp4 out.mp4 cuts.json` re-times a clip so its own cuts land on the grid.
 
 ## 8. Build (VO-led, beat-locked)
 - One paused GSAP timeline, fully deterministic; each shot runs in its own local time (`EM.film` in the starter).
@@ -178,15 +182,21 @@ Write `DESIGN.md` once (template is scaffolded) and make every shot follow it:
 | Dark sections mid-film / a canvas lighter or darker than the site's | "중간에 검정색 배경 화면 없애주고 일정한 톤으로", "evals.ag/outputs 여기 컬러로 맞춰야지" |
 | Per-sentence emotion tags in the VO | "목소리가 너무 어색해" |
 | Metaphor / look-here hook lines ("Check the sky.") | "하늘좀 보세요 -> 문구 교체" |
+| A phone mockup beside a sentence as the hook | "3초 후킹이 너무 약하다" |
+| Explaining in the second half what the hook already showed | "한 15초쯤부터 지루한데" |
+| Music spliced from several sections, or one more guess after a rejection | "노래가 너무 별론데" |
 | A launch post that only describes the clip | "evals 에 대해서 간단히 소개를 해주고 그거에 대해서 알려줘야지" |
 
 ## After delivery
+- Report counts and durations (renders, minutes) from file timestamps, not memory.
+- Posting is a separate yes. Show the final cut first, and check a person's handle on each network before tagging; they differ between X, Threads and Instagram.
+- A film about someone else's product says "Unofficial" on the end card and in the post, with the footage source.
 - If the user asks for a playback speed (1.05× / 1.1×), apply it to the final with `setpts` + `atempo` and keep the 1× master.
 - When they give notes, fix them in the same project and bump the version (`-v2`, `-v3`…).
-- A launch post: introduce the product first, then the example in the film, then the CTA (format in `references/looks/evals.md` §7).
+- A launch post: introduce the product first, then the example in the film, then the CTA.
 - Cutdowns (a `teaser` or `feature-launch` from a finished film) are new edits on the same captures and VO rules, not trims of the master.
 
 ## Bundled files
-- **scripts/** — setup: `preflight.sh`, `new_project.sh`, `fetch_fonts.sh` · capture: `capture_ui.mjs`, `rec_flow.mjs`, `rec_output.mjs`, `rec_scroll.mjs`, `rec_ios.sh`, `dedupe.sh` · audio: `vo3_gen.py`, `music_gen.py`, `sfx_gen.py`, `beats.py`, `bars.py`, `music_fit.py` · build: `motion-kit.js` · post: `post.py` · QA: `qa_check.py`, `motion.py`, `strip.sh`, `sync_audit.mjs`, `mixcheck.py`
+- **scripts/** — setup: `preflight.sh`, `new_project.sh`, `fetch_fonts.sh` · capture: `capture_ui.mjs`, `rec_flow.mjs`, `rec_output.mjs`, `rec_scroll.mjs`, `rec_ios.sh`, `dedupe.sh`, `recut_beats.py` · audio: `vo3_gen.py`, `music_gen.py`, `sfx_gen.py`, `beats.py`, `bars.py`, `music_fit.py`, `music_check.py` · build: `motion-kit.js` · post: `post.py` · QA: `qa_check.py`, `motion.py`, `strip.sh`, `sync_audit.mjs`, `mixcheck.py`
 - **assets/** — `themes/` (evals, paper-signal, clean-violet, terminal-night, soft-mobile, editorial-cream) · `starter/` (HyperFrames project) · `templates/` (SCRIPT, DESIGN, DECISIONS, post.json, flow.json, ui.json, lines.json, demo.tape)
-- **references/** — `CASES.md` + `cases/*.md` (the nine playbooks) · `MOTION_RULES.md` (grammar) · `MOTION_SPEC.md` (measured numbers) · `DEVICES.md` (motion-kit API) · `looks/evals.md` (Evals house style) · `BRIEF_TEMPLATE.md` (paste-in one-shot brief) · `examples/` (DESIGN, SCRIPT and brief samples)
+- **references/** — `CASES.md` + `cases/*.md` (the ten playbooks) · `MOTION_RULES.md` (grammar) · `MOTION_SPEC.md` (measured numbers) · `DEVICES.md` (motion-kit API) · `BRIEF_TEMPLATE.md` (paste-in one-shot brief) · `examples/` (DESIGN and SCRIPT samples)

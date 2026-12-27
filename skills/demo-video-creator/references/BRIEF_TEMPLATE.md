@@ -1,7 +1,7 @@
 # One-shot brief template (any product, any case)
 
 Fill every `{{VARIABLE}}`, delete optional lines that don't apply, and paste everything from "BRIEF" down as one
-message. A filled Evals example is in `examples/BRIEF_evals-demo3.md`.
+message.
 
 | Variable | Meaning | Example |
 |---|---|---|

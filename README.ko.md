@@ -2,21 +2,17 @@
 
 [English](README.md) · **한국어**
 
-제품 URL 하나를 주면 **16:9 데모·런치 영상**을 완성해 주는 에이전트 스킬입니다. 실제 UI 캡처, 실제 결과물 영상, 끊김 없는 나레이션, 비트에 맞춘 모션, 임팩트 효과, 마스터링한 믹스까지 들어간 mp4 한 개가 나옵니다.
+제품 URL 하나를 주면 **16:9 데모·런치 영상**을 완성해 주는 에이전트 스킬입니다. 실제 UI 캡처, 실제 결과물 영상, 끊김 없는 나레이션(또는 음악만으로 끌고 가는 무나레이션 버전), 비트에 맞춘 모션, 임팩트 효과, 마스터링한 믹스까지 들어간 mp4 한 개가 나옵니다.
 
-15초 티저부터 90초 SaaS 사용법 영상까지 **데모 영상 9가지 케이스**를 다룹니다. AI 툴, 웹앱, CLI, 모바일 앱, 브라우저 익스텐션, 마켓플레이스에 쓸 수 있고, 모든 케이스를 **영어판과 한국어판**으로 만들 수 있습니다. 아래 두 영상이 이 스킬로 만든 결과물입니다.
+15초 티저부터 90초 SaaS 사용법 영상까지 **데모 영상 10가지 케이스**를 다룹니다. AI 툴, 웹앱, CLI, 모바일 앱, 브라우저 익스텐션, 마켓플레이스에 쓸 수 있고, 모든 케이스를 **영어판과 한국어판**으로 만들 수 있습니다. 아래 영상이 이 스킬로 만든 결과물입니다.
 
-### English (40초)
+### 데모: Muse 소개 영상 (27초)
 
-https://github.com/user-attachments/assets/2bb0fb3f-6a43-4286-9b37-9b6d64b53fde
+https://github.com/user-attachments/assets/4b4b3200-9e71-44e6-95cd-bdeffa4c187e
 
-### 한국어 (45초)
+1080p 원본: [`media/demo_muse.mp4`](media/demo_muse.mp4)
 
-https://github.com/user-attachments/assets/3db6c46b-8cc2-4b96-a896-14263fa45057
-
-1080p 원본: [`media/demo_en.mp4`](media/demo_en.mp4) · [`media/demo_ko.mp4`](media/demo_ko.mp4)
-
-두 영상 모두 [Evals](https://evals.ag) 데모입니다(`ai-output-battle` 케이스). 스토리와 모션 문법은 같고, 목소리·카피·한글 서체만 바뀝니다.
+메타의 AI 에이전트 Muse를 소개하는 비공식 팬 영상입니다. `viral-intro` 케이스로 만들었고, 나레이션 없이 유모차 하나와 반전 두 번으로 끌고 갑니다. 첫 버전까지 15분, 최종본까지 38분 걸렸습니다. 메타가 만들거나 승인한 영상이 아니며, 앱 화면은 메타의 Muse 발표 자료에서 가져왔습니다. 음악과 효과음이 중요하니 소리를 켜고 보세요.
 
 ## 설치
 
@@ -28,6 +24,10 @@ npx skills add chacha95/demo-video-creator
 
 ```text
 https://your-product.com 한국어 버전으로 1분짜리 가로 데모 영상 뽑아줘
+```
+
+```text
+이 게시물처럼 우리 제품 바이럴 소개 영상 만들어줘. 말 없이 음악으로만. https://x.com/...
 ```
 
 ```text
@@ -55,6 +55,7 @@ https://your-product.com 한국어 버전으로 1분짜리 가로 데모 영상 
 | [`feature-launch`](skills/demo-video-creator/references/cases/feature-launch.md) | 신기능 하나, 체인지로그 | 20~40초 | 신기능이 이미 일하고 있는 화면 |
 | [`teaser`](skills/demo-video-creator/references/cases/teaser.md) | 런칭 전 티저, SNS 컷다운 | 12~20초 | 가장 강한 컷 하나, 음악 주도 |
 | [`before-after`](skills/demo-video-creator/references/cases/before-after.md) | 자동화, 받아쓰기, 어시스턴트 | 30~50초 | 수작업 vs 제품, 분할 화면, 실측 타이머 |
+| [`viral-intro`](skills/demo-video-creator/references/cases/viral-intro.md) | 이미 화제인 제품, 팬 영상, 소리 없이도 통하는 인트로 | 25~35초 | 영상에서 가장 다시 보고 싶은 순간, 화면을 채우는 사물 하나 |
 
 음악 프롬프트와 길이별 대본 분량은 [`CASES.md`](skills/demo-video-creator/references/CASES.md)에 있습니다.
 
@@ -114,21 +115,20 @@ Claude Code 기준으로 작성한 스킬입니다. `hyperframes-core` 스킬이
 skills/demo-video-creator/
 ├── SKILL.md                    파이프라인 + 사용자가 승인·반려한 모든 규칙
 ├── references/
-│   ├── CASES.md, cases/*.md    9가지 케이스 플레이북
+│   ├── CASES.md, cases/*.md    10가지 케이스 플레이북
 │   ├── MOTION_RULES.md         모션 문법
 │   ├── MOTION_SPEC.md          승인된 영상에서 프레임 단위로 잰 수치
 │   ├── DEVICES.md              motion-kit.js API
 │   ├── BRIEF_TEMPLATE.md       한 번에 붙여 넣는 원샷 브리프
-│   ├── looks/evals.md          Evals 하우스 스타일
-│   └── examples/               DESIGN, SCRIPT, 브리프 예시
+│   └── examples/               DESIGN, SCRIPT 예시
 ├── assets/
 │   ├── themes/*.json           evals · paper-signal · clean-violet · terminal-night · soft-mobile · editorial-cream
 │   ├── starter/                HyperFrames 프로젝트 (일시정지 타임라인 1개, 샘플 샷 5개)
 │   └── templates/              SCRIPT / DESIGN / DECISIONS / post.json / flow.json / ui.json / demo.tape
 └── scripts/
     ├── preflight.sh, new_project.sh, fetch_fonts.sh
-    ├── capture_ui.mjs, rec_flow.mjs, rec_output.mjs, rec_scroll.mjs, rec_ios.sh, dedupe.sh
-    ├── vo3_gen.py, music_gen.py, sfx_gen.py, beats.py, bars.py, music_fit.py
+    ├── capture_ui.mjs, rec_flow.mjs, rec_output.mjs, rec_scroll.mjs, rec_ios.sh, dedupe.sh, recut_beats.py
+    ├── vo3_gen.py, music_gen.py, sfx_gen.py, beats.py, bars.py, music_fit.py, music_check.py
     ├── motion-kit.js           결정적 모션 디바이스 13종 + 테마
     ├── post.py                 리타이밍, 임팩트 효과, 덕킹, 효과음, −14 LUFS (설정: post.json)
     └── qa_check.py, motion.py, strip.sh, sync_audit.mjs, mixcheck.py

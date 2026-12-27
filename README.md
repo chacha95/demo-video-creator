@@ -2,21 +2,17 @@
 
 **English** · [한국어](README.ko.md)
 
-An agent skill that turns a product URL into a finished **16:9 demo or launch film**: real UI captures, real output footage, one continuous voiceover, beat-locked motion, impact FX and a mastered mix. You get one mp4 back.
+An agent skill that turns a product URL into a finished **16:9 demo or launch film**: real UI captures, real output footage, one continuous voiceover (or a music-led cut without a voice), beat-locked motion, impact FX and a mastered mix. You get one mp4 back.
 
-It covers **nine kinds of demo video**, from a 15-second teaser to a 90-second SaaS walkthrough, for AI tools, web apps, CLIs, mobile apps, browser extensions and marketplaces. It makes each one in **English or Korean**. Both demos below came out of it:
+It covers **ten kinds of demo video**, from a 15-second teaser to a 90-second SaaS walkthrough, for AI tools, web apps, CLIs, mobile apps, browser extensions and marketplaces. It makes each one in **English or Korean**. The film below came out of it:
 
-### English (40s)
+### Demo: Muse intro film (27s)
 
-https://github.com/user-attachments/assets/2bb0fb3f-6a43-4286-9b37-9b6d64b53fde
+https://github.com/user-attachments/assets/4b4b3200-9e71-44e6-95cd-bdeffa4c187e
 
-### 한국어 (45s)
+Full 1080p file: [`media/demo_muse.mp4`](media/demo_muse.mp4)
 
-https://github.com/user-attachments/assets/3db6c46b-8cc2-4b96-a896-14263fa45057
-
-Full 1080p files: [`media/demo_en.mp4`](media/demo_en.mp4) · [`media/demo_ko.mp4`](media/demo_ko.mp4)
-
-Both are for [Evals](https://evals.ag) (the `ai-output-battle` case). Same story and the same motion grammar. Only the voice, the copy and the Korean typeface change.
+An unofficial fan film for Muse, Meta's AI agent, made with the `viral-intro` case: no voiceover, one stroller, two twists. The first cut took 15 minutes and the final 38. Meta did not make or approve it; the app footage comes from Meta's Muse announcement. Sound on: the music and effects are part of the film.
 
 ## Install
 
@@ -32,6 +28,10 @@ Make a 1-minute landscape demo video for https://your-product.com
 
 ```text
 https://your-product.com 한국어 버전으로 1분짜리 가로 데모 영상 뽑아줘
+```
+
+```text
+Make a viral intro film for this product, no voiceover, like this post: https://x.com/...
 ```
 
 ```text
@@ -55,6 +55,7 @@ The skill picks one case from the product and the request, then follows that pla
 | [`feature-launch`](skills/demo-video-creator/references/cases/feature-launch.md) | one new feature or changelog entry | 20–40s | the feature already doing its job |
 | [`teaser`](skills/demo-video-creator/references/cases/teaser.md) | pre-launch or social cutdown | 12–20s | the single strongest moving shot, music-led |
 | [`before-after`](skills/demo-video-creator/references/cases/before-after.md) | automation, dictation, assistants | 30–50s | manual vs product, split screen, real timers |
+| [`viral-intro`](skills/demo-video-creator/references/cases/viral-intro.md) | a product people already talk about, fan films, sound-off intros | 25–35s | the most rewatchable moment of the film, one object filling the frame |
 
 The router with music prompts and VO word budgets is [`CASES.md`](skills/demo-video-creator/references/CASES.md).
 
@@ -114,21 +115,20 @@ The skill is written for Claude Code. It also reads the `hyperframes-core` skill
 skills/demo-video-creator/
 ├── SKILL.md                    pipeline + every rule the user approved or rejected
 ├── references/
-│   ├── CASES.md, cases/*.md    the nine playbooks
+│   ├── CASES.md, cases/*.md    the ten playbooks
 │   ├── MOTION_RULES.md         motion grammar
 │   ├── MOTION_SPEC.md          per-frame numbers measured from the approved film
 │   ├── DEVICES.md              motion-kit.js API
 │   ├── BRIEF_TEMPLATE.md       paste-in one-shot brief
-│   ├── looks/evals.md          Evals house style
-│   └── examples/               DESIGN, SCRIPT and brief samples
+│   └── examples/               DESIGN and SCRIPT samples
 ├── assets/
 │   ├── themes/*.json           evals · paper-signal · clean-violet · terminal-night · soft-mobile · editorial-cream
 │   ├── starter/                HyperFrames project (one paused timeline, 5 sample shots)
 │   └── templates/              SCRIPT / DESIGN / DECISIONS / post.json / flow.json / ui.json / demo.tape
 └── scripts/
     ├── preflight.sh, new_project.sh, fetch_fonts.sh
-    ├── capture_ui.mjs, rec_flow.mjs, rec_output.mjs, rec_scroll.mjs, rec_ios.sh, dedupe.sh
-    ├── vo3_gen.py, music_gen.py, sfx_gen.py, beats.py, bars.py, music_fit.py
+    ├── capture_ui.mjs, rec_flow.mjs, rec_output.mjs, rec_scroll.mjs, rec_ios.sh, dedupe.sh, recut_beats.py
+    ├── vo3_gen.py, music_gen.py, sfx_gen.py, beats.py, bars.py, music_fit.py, music_check.py
     ├── motion-kit.js           13 deterministic motion devices + theming
     ├── post.py                 retime, impact FX, duck, SFX, −14 LUFS (config: post.json)
     └── qa_check.py, motion.py, strip.sh, sync_audit.mjs, mixcheck.py

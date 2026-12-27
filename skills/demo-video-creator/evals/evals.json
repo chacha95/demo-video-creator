@@ -190,6 +190,24 @@
     "Case = browser-extension",
     "No hand-drawn browser chrome"
    ]
+  },
+  {
+   "id": 10,
+   "prompt": "https://x.com/… 이거처럼 우리 제품 바이럴 소개 영상 만들어줘. 말 없이 음악으로만.",
+   "expected_output": "viral-intro: ~27s mp4 without a voice, one full-screen object from official footage as the hook, a twist after the midpoint, three music genres offered on the same picture.",
+   "files": [],
+   "assertions": [
+    "Landscape 1920x1080",
+    "30fps",
+    "Duration 25-35s",
+    "Has audio track",
+    "Master loudness -14 LUFS +-1",
+    "Wrote SCRIPT.md",
+    "Logged the chosen case in DECISIONS.md",
+    "Case = viral-intro",
+    "No event is explained twice",
+    "Unofficial note on the end card if the product is not the user's"
+   ]
   }
  ]
 }

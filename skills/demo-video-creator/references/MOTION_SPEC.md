@@ -1,13 +1,13 @@
 # MOTION_SPEC: demo_en2.mp4 motion devices (intro excluded)
 
 Measured 2026-10-08 from `demo_en2.mp4` (the approved Evals hype film) (28.77s, 1920x1080, 30fps).
-**demo_en2 is byte-identical to `videos/evals-hype/renders/evals-ref2-refined-en.mp4`.** It was built like this:
+It was built like this (paths are from the original project and are not shipped):
 
 | stage | file | what it does |
 |---|---|---|
-| sections | `videos/evals-hype/ref2/build-A/index.html` (27.47s), `build-B/index.html` (17.07s), `build-C/index.html` (21.8s) | HyperFrames compositions. Every device is a **pure per-frame `render(f)` function** driven by one paused GSAP proxy tween. The motion comes from per-frame tables measured from the Motionfly "Notion 3.7" reference (`ref2/SPEC.md`). |
+| sections | `ref2/build-A/index.html` (27.47s), `build-B/index.html` (17.07s), `build-C/index.html` (21.8s) | HyperFrames compositions. Every device is a **pure per-frame `render(f)` function** driven by one paused GSAP proxy tween. The motion comes from per-frame tables measured from the Motionfly "Notion 3.7" reference (`ref2/SPEC.md`). |
 | 60fps re-render | `build-*/renders/*_60.mp4` | same timeline at 60fps, so the warp below can sample sub-frames |
-| time warp | `videos/evals-hype/vo/build_warp.py` + `vo/warp.json` + `vo/remap.py` | picks source spans and re-times them piecewise-linearly to the VO (speed 0.85x to 1.73x, see the table) |
+| time warp | `vo/build_warp.py` + `vo/warp.json` + `vo/remap.py` | picks source spans and re-times them piecewise-linearly to the VO (speed 0.85x to 1.73x, see the table) |
 | intro | `vo/hook3d_v2.mov`, frames 0-131 (0-4.40s) | model-logo shuffle, **excluded** |
 | post | `vo/final_refined.py` | concat → post zoom punches + end push (ffmpeg `scale` expr) → SFX + VO mix → mp4 |
 
@@ -127,14 +127,14 @@ The only "transitions" are inside devices: the backspace/squeeze exits (2, 3), t
 6. Blur only on entry/exit (15f quadratic for headline words, 6f linear for tiles, 3.2px/f on exit). It's never on a hold.
 7. Known weak spots in demo_en2 (don't copy): the 0.6s frozen logo hold (5.50-6.13), dead stops at 6.17/9.83, and the 0.76s frozen last frame.
 
-## 11. Colour + type for the rebuild (evals.ag live probe, `v4kit/site/probe2.json`)
+## 11. Colour + type for the rebuild (evals.ag live probe)
 - Canvas `#F7F4ED` (body), cards/composer `#FCFAF5`, chips `#EEE7DC`, borders `#DDD5C9`.
 - Ink `#40352C`, secondary `#85796D`. demo_en2 used `#2B231D` for display type. Dark `#181515`.
 - Accent: coral `#A13A2B` (`#E0573F` on dark), one per frame. Pill hues come from the site variant chips: `#8E64AD #337CA8 #438261 #C9902F`.
   White on `#C9902F` is 2.8:1 (`check` warns). Use the label at ≥33px or darken for small text.
-- Type: headline **martina 400** (site H1 "What would you like to make?", letter-spacing −0.022em). UI/body **diatype 400/500**, caps titles diatype 700. Fonts are in `v4kit/motion/demo/assets/fonts/`.
+- Type: headline **martina 400** (site H1 "What would you like to make?", letter-spacing −0.022em). UI/body **diatype 400/500**, caps titles diatype 700.
 
-## 12. Helpers (`scripts/motion-kit.js`, was `v4kit/motion/evals-motion.js`; full API in DEVICES.md)
+## 12. Helpers (`scripts/motion-kit.js`; full API in DEVICES.md)
 `EM.<device>(hostEl, opts) → { render(lf) }`, where `lf` = local source frame. `EM.film({id, duration, cam, segments:[{start,dur,speed,from,host,render}], post:{hits,amp,tau,push,pushFrom,pushTo}})` builds the one paused timeline and returns it. Assign it inline: `window.__timelines["main"] = EM.film(...)` (lint needs the literal).
 
 | device | API | key opts |
@@ -149,4 +149,3 @@ The only "transitions" are inside devices: the backspace/squeeze exits (2, 3), t
 | 8 | `EM.endCard(host, o)` | word, sub, endPushAt |
 | math | `EM.appr/E/kAt/samp/tbl/prod/sum/sine/mix/rng`, `EM.C` tokens, `EM.FONT`, `EM.ready()`, `EM.measure`, `EM.baseline` | |
 
-Proof: `v4kit/motion/demo/index.html` (5s: chips → dots → type+chips → end card) → `demo/renders/demo-5s.mp4`, and `demo/full.html` (all 8 devices at demo_en2 timings, 24.4s) → `demo/renders/demo-full.mp4`. `check` passes (1 contrast warning: white on `#C9902F`). Strips are in `demo/qa/`.
